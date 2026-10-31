@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 底色：深空渐变 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#FF141B2E"
+                android:endColor="#FF1C1533"
+                android:startColor="#FF06090F" />
+        </shape>
+    </item>
+
+    <!-- 左上冷光晕 -->
+    <item
+        android:gravity="top|left"
+        android:height="300dp"
+        android:left="-110dp"
+        android:top="-110dp"
+        android:width="300dp">
+        <shape android:shape="oval">
+            <gradient
+                android:endColor="#003AC6FF"
+                android:gradientRadius="150dp"
+                android:startColor="#6634C7FF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 右下紫光晕 -->
+    <item
+        android:gravity="bottom|right"
+        android:height="340dp"
+        android:bottom="-130dp"
+        android:right="-130dp"
+        android:width="340dp">
+        <shape android:shape="oval">
+            <gradient
+                android:endColor="#00945CFF"
+                android:gradientRadius="170dp"
+                android:startColor="#66945CFF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+</layer-list>

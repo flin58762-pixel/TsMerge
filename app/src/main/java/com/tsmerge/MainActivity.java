@@ -115,7 +115,7 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> Toast.makeText(this, s, Toast.LENGTH_SHORT).show());
     }
 
-    private void setProgress(int p) {
+    private void setPct(int p) {
         runOnUiThread(() -> progress.setProgress(p));
     }
 
@@ -253,7 +253,7 @@ public class MainActivity extends Activity {
         running = true;
         busy(true);
         tvLog.setText("");
-        setProgress(0);
+        setPct(0);
 
         final String userOut = etName.getText().toString().trim();
 
@@ -354,14 +354,14 @@ public class MainActivity extends Activity {
                 String name = userOut.isEmpty() ? dirName : safeName(userOut);
                 if (!name.toLowerCase().endsWith(".mp4")) name = name + ".mp4";
                 Uri saved = saveToDownloads(outTmp, name, (msg, pct) -> {
-                    setProgress(pct);
+                    setPct(pct);
                     if (pct % 25 == 0) log(msg);
                 });
 
                 log("【5/5】清理临时文件…");
                 deleteRecursive(work);
 
-                setProgress(100);
+                setPct(100);
                 log("✅ 全部完成：" + saved);
                 toast("合成完成，已保存到 Download/" + name);
             } catch (Exception e) {
@@ -445,7 +445,7 @@ public class MainActivity extends Activity {
                     String s = line.length() > 160 ? line.substring(0, 160) : line;
                     log("  ffmpeg> " + s.trim());
                     int pct = parseTimePercent(s);
-                    if (pct > 0 && pct <= 99) setProgress(pct);
+                    if (pct > 0 && pct <= 99) setPct(pct);
                 }
             }
         }

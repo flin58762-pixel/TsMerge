@@ -129,14 +129,46 @@ public class MainActivity extends Activity {
 
     // -------------------------------------------------------------- 选择目录
 
+    private static final String MT_PKG = "bin.mt.plus";
+
     private void pickTree() {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
                 | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+
+        // 1. 先尝试让 MT 管理器接管（MT 是否声明了 SAF 目录选择器由它自己决定）
+        if (isInstalled(MT_PKG)) {
+            try {
+                Intent mt = new Intent(i);
+                mt.setPackage(MT_PKG);
+                startActivityForResult(mt, REQ_TREE);
+                log("已尝试用 MT 管理器打开目录选择器");
+                return;
+            } catch (Exception e) {
+                log("MT 管理器不支持直接选目录（" + e.getClass().getSimpleName()
+                        + "），回落到系统选择器");
+            }
+        } else {
+            log("未检测到 MT 管理器，使用系统选择器");
+        }
+
+        // 2. 回落：系统 / 任意已注册的文件管理器
         try {
             startActivityForResult(i, REQ_TREE);
+        } catch (Exception e2) {
+            try {
+                startActivityForResult(Intent.createChooser(i, "选择文件管理器"), REQ_TREE);
+            } catch (Exception e3) {
+                toast("本机没有可用的「文件选择器」，无法选目录");
+            }
+        }
+    }
+
+    private boolean isInstalled(String pkg) {
+        try {
+            return getPackageManager().getPackageInfo(pkg, 0) != null;
         } catch (Exception e) {
-            toast("本机没有可用的「文件选择器」，无法选目录：" + e.getMessage());
+            return false;
         }
     }
 

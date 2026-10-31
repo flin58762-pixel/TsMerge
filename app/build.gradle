@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.tsmerge'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.tsmerge"
+        minSdk 24
+        // 故意用 28：允许从应用可写目录直接 exec 内置 ffmpeg 二进制（API 29+ 的 W^X 限制只对 targetSdk>=29 生效）
+        targetSdk 28
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 内置 ffmpeg 二进制不压缩，减少首次启动解压时间
+    androidResources {
+        noCompress += ['ffmpeg']
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+android.applicationVariants.all { variant ->
+    variant.outputs.all { output ->
+        outputFileName = "TsMerge-${variant.name}.apk"
+    }
+}
